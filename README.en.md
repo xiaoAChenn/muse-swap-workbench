@@ -16,10 +16,8 @@ Original / Character Reference Sheet / Swapped Output:
 
 ![Original, Character Reference, and Swapped](./assets/demo/iceman_poster.jpg)
 
-Full HD videos with original audio (hosted on GitHub Releases):
-- [Vertical comparison (`iceman_comparison.mp4`, 4.6 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_comparison.mp4)
-- [Swapped output (`iceman_swapped.mp4`, 7.8 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_swapped.mp4)
-- [Original source (`iceman_original.mp4`, 24.1 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_original.mp4)
+Full comparison video with original audio:
+- [Vertical comparison (`iceman_comparison.mp4`, 4.6 MB)](./assets/demo/iceman_comparison.mp4)
 
 ### Demo 2: Stadium Celebration (Fast Motion & Multi-Person Occlusion)
 
@@ -29,9 +27,8 @@ Left: Original | Right: Swapped (`1920×1080 @ 30fps`, 361 frames aligned)
 
 ![Original vs Swapped - Occlusion Frame](./assets/demo/enzo_poster.jpg)
 
-Full HD videos with original audio (hosted on GitHub Releases):
-- [Vertical comparison (`enzo_comparison.mp4`, 7.2 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_comparison.mp4)
-- [Swapped output (`enzo_swapped.mp4`, 19.3 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_swapped.mp4)
+Full comparison video with original audio:
+- [Vertical comparison (`enzo_comparison.mp4`, 7.2 MB)](./assets/demo/enzo_comparison.mp4)
 
 ## Key Features
 

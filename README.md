@@ -16,10 +16,8 @@
 
 ![Original, Character Reference, and Swapped](./assets/demo/iceman_poster.jpg)
 
-完整带原声高清视频（GitHub Release 附件）：
-- [上下对比版（4.6 MB，`iceman_comparison.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_comparison.mp4)
-- [替换成片（7.8 MB，`iceman_swapped.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_swapped.mp4)
-- [原片素材（24.1 MB，`iceman_original.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_original.mp4)
+完整带原声视频：
+- [上下对比版（4.6 MB，`iceman_comparison.mp4`）](./assets/demo/iceman_comparison.mp4)
 
 ### 案例二：球场庆祝多人互动替换（含拥抱遮挡与运动模糊）
 
@@ -29,9 +27,8 @@
 
 ![Original vs Swapped - Occlusion Frame](./assets/demo/enzo_poster.jpg)
 
-完整带原声高清视频（GitHub Release 附件）：
-- [上下对比版（7.2 MB，`enzo_comparison.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_comparison.mp4)
-- [替换成片（19.3 MB，`enzo_swapped.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_swapped.mp4)
+完整带原声视频：
+- [上下对比版（7.2 MB，`enzo_comparison.mp4`）](./assets/demo/enzo_comparison.mp4)
 
 ## 核心特性
 
