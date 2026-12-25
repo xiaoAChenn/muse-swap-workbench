@@ -6,9 +6,11 @@ A local-first AI video character-swapping workbench built with FastAPI, React 19
 
 ## Showcase
 
+### Demo 1: Indoor Rap MV Full Recast
+
 Left: Original | Right: Swapped (`1440×1080 @ 60fps`, 704 frames aligned)
 
-![Before and After Demo](./assets/demo/iceman_preview.gif)
+![Before and After Demo - Rap MV](./assets/demo/iceman_preview.gif)
 
 Original / Character Reference Sheet / Swapped Output:
 
@@ -18,6 +20,18 @@ Full HD videos with original audio (hosted on GitHub Releases):
 - [Vertical comparison (`iceman_comparison.mp4`, 4.6 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_comparison.mp4)
 - [Swapped output (`iceman_swapped.mp4`, 7.8 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_swapped.mp4)
 - [Original source (`iceman_original.mp4`, 24.1 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_original.mp4)
+
+### Demo 2: Stadium Celebration (Fast Motion & Multi-Person Occlusion)
+
+Left: Original | Right: Swapped (`1920×1080 @ 30fps`, 361 frames aligned)
+
+![Before and After Demo - Stadium Celebration](./assets/demo/enzo_preview.gif)
+
+![Original vs Swapped - Occlusion Frame](./assets/demo/enzo_poster.jpg)
+
+Full HD videos with original audio (hosted on GitHub Releases):
+- [Vertical comparison (`enzo_comparison.mp4`, 7.2 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_comparison.mp4)
+- [Swapped output (`enzo_swapped.mp4`, 19.3 MB)](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_swapped.mp4)
 
 ## Key Features
 

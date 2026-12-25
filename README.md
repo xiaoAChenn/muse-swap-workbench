@@ -6,9 +6,11 @@
 
 ## 效果展示
 
+### 案例一：室内说唱 MV 整人替换
+
 左：原片 ｜ 右：替换后成片（`1440×1080 @ 60fps`，全片 704 帧对齐）
 
-![Before and After Demo](./assets/demo/iceman_preview.gif)
+![Before and After Demo - Rap MV](./assets/demo/iceman_preview.gif)
 
 原片 / 五视图角色参考 / 替换后成片：
 
@@ -18,6 +20,18 @@
 - [上下对比版（4.6 MB，`iceman_comparison.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_comparison.mp4)
 - [替换成片（7.8 MB，`iceman_swapped.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_swapped.mp4)
 - [原片素材（24.1 MB，`iceman_original.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_original.mp4)
+
+### 案例二：球场庆祝多人互动替换（含拥抱遮挡与运动模糊）
+
+左：原片 ｜ 右：替换后成片（`1920×1080 @ 30fps`，全片 361 帧对齐）
+
+![Before and After Demo - Stadium Celebration](./assets/demo/enzo_preview.gif)
+
+![Original vs Swapped - Occlusion Frame](./assets/demo/enzo_poster.jpg)
+
+完整带原声高清视频（GitHub Release 附件）：
+- [上下对比版（7.2 MB，`enzo_comparison.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_comparison.mp4)
+- [替换成片（19.3 MB，`enzo_swapped.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/enzo_swapped.mp4)
 
 ## 核心特性
 
