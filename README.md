@@ -4,6 +4,21 @@
 
 本地优先的 AI 视频人物替换工作台（FastAPI + React 19 + SQLite + Playwright CDP），提供从视频导入、人物扫片识别、分镜交接包（ZIP）自动生成校验、到推送至 Muse 渲染与本地上下对比合成的一体化流程。
 
+## 效果展示
+
+左：原片 ｜ 右：替换后成片（`1440×1080 @ 60fps`，全片 704 帧对齐）
+
+![Before and After Demo](./assets/demo/iceman_preview.gif)
+
+原片 / 五视图角色参考 / 替换后成片：
+
+![Original, Character Reference, and Swapped](./assets/demo/iceman_poster.jpg)
+
+完整带原声高清视频（GitHub Release 附件）：
+- [上下对比版（4.6 MB，`iceman_comparison.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_comparison.mp4)
+- [替换成片（7.8 MB，`iceman_swapped.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_swapped.mp4)
+- [原片素材（24.1 MB，`iceman_original.mp4`）](https://github.com/xiaoAChenn/muse-swap-workbench/releases/download/v1.0.0/iceman_original.mp4)
+
 ## 核心特性
 
 - **零外部 Skill 依赖**：内置精简的视频抽帧、切点检测、网格拼图生成、提示词模板渲染、SHA256 校验与 `< 25 MB` 自动压码率打包器（`backend/app/packager/`）。
