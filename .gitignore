@@ -1,0 +1,39 @@
+# Runtime data & local state (contains browser profiles, cookies, DB, uploaded videos)
+data/
+runtime/
+release/
+build/
+*.db
+*.db-shm
+*.db-wal
+*.log
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# Media & archives
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.zip
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Apple macOS 26 / iOS 26 Liquid Glass Design System — Monochrome Edition
+   Pure black / graphite / silver / crystal white palette.
+   Layered spatial depth + dynamic radii + 200ms ease-out micro-interactions.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-glass: 200ms;
+
+  /* Monochrome ambient palette */
+  --bg-obsidian: #070709;
+  --bg-graphite: #101114;
+  --ink-primary: rgba(255, 255, 255, 0.94);
+  --ink-secondary: rgba(235, 235, 240, 0.68);
+  --ink-tertiary: rgba(220, 220, 228, 0.44);
+
+  /* Glass surface fills (Glassmorphism 2.0) */
+  --glass-l1: rgba(255, 255, 255, 0.055);
+  --glass-l2: rgba(255, 255, 255, 0.068);
+  --glass-l2-hover: rgba(255, 255, 255, 0.105);
+  --glass-l3: rgba(24, 24, 28, 0.72);
+  --glass-inset: rgba(0, 0, 0, 0.28);
+
+  /* Specular hairlines & rims */
+  --rim-subtle: rgba(255, 255, 255, 0.10);
+  --rim-default: rgba(255, 255, 255, 0.15);
+  --rim-bright: rgba(255, 255, 255, 0.28);
+  --specular-top: rgba(255, 255, 255, 0.24);
+  --specular-soft: rgba(255, 255, 255, 0.09);
+
+  /* Subtle ambient depth — strictly no heavy drop shadows */
+  --shadow-ambient: 0 8px 30px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.38);
+
+  /* Dynamic Radii — Phone default (low density, larger radii) */
+  --r-shell: 28px;
+  --r-card: 22px;
+  --r-ctrl: 14px;
+  --r-pill: 999px;
+
+  /* Dynamic spacing / density — Phone (low density) */
+  --pad-page: 16px;
+  --pad-card: 18px;
+  --gap-grid: 14px;
+}
+
+/* Tablet (768px - 1279px): medium density, balanced radii */
+@media (min-width: 768px) {
+  :root {
+    --r-shell: 24px;
+    --r-card: 18px;
+    --r-ctrl: 12px;
+    --pad-page: 18px;
+    --pad-card: 16px;
+    --gap-grid: 12px;
+  }
+}
+
+/* Desktop (>= 1280px): high-density macOS 26 dashboard, crisp radii */
+@media (min-width: 1280px) {
+  :root {
+    --r-shell: 20px;
+    --r-card: 16px;
+    --r-ctrl: 10px;
+    --pad-page: 16px;
+    --pad-card: 14px;
+    --gap-grid: 10px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Soft monochrome ambient canvas with subtle multi-point studio lighting */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 52% at 14% 12%, rgba(255, 255, 255, 0.14) 0%, rgba(165, 168, 178, 0.05) 38%, transparent 72%),
+    radial-gradient(56% 48% at 86% 18%, rgba(220, 224, 232, 0.11) 0%, rgba(120, 124, 134, 0.04) 40%, transparent 70%),
+    radial-gradient(70% 56% at 50% 96%, rgba(255, 255, 255, 0.09) 0%, rgba(90, 92, 100, 0.04) 45%, transparent 74%),
+    radial-gradient(40% 35% at 70% 62%, rgba(200, 204, 212, 0.06) 0%, transparent 70%),
+    linear-gradient(155deg, #0b0c0f 0%, #070709 46%, #111216 100%);
+}
+
+/* Subtle architectural grid luminance behind glass to showcase refraction */
+.ambient-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 70%, rgba(255, 255, 255, 0.06) 0 1px, transparent 1.5px),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px, 128px 128px, 64px 64px, 64px 64px;
+}
+
+/* Floating refractive orbs behind glass panes for real Glassmorphism 2.0 depth */
+.ambient-orb {
+  position: fixed;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(72px);
+  opacity: 0.42;
+}
+.ambient-orb-1 {
+  width: 38vw;
+  height: 38vw;
+  top: -12vw;
+  left: 6vw;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(160, 165, 175, 0.06) 60%, transparent 100%);
+}
+.ambient-orb-2 {
+  width: 32vw;
+  height: 32vw;
+  bottom: -10vw;
+  right: 4vw;
+  background: radial-gradient(circle, rgba(235, 238, 245, 0.16) 0%, rgba(110, 114, 124, 0.05) 60%, transparent 100%);
+}
+.ambient-orb-3 {
+  width: 24vw;
+  height: 24vw;
+  top: 40vh;
+  right: 28vw;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+}
+
+/* ── Layer 1: Floating Shell (Sidebar / Header Dock / Mobile Tab Bar) ── */
+.glass-shell {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.032) 100%);
+  backdrop-filter: blur(36px) saturate(150%);
+  -webkit-backdrop-filter: blur(36px) saturate(150%);
+  border: 1px solid var(--rim-default);
+  border-radius: var(--r-shell);
+  box-shadow:
+    inset 0 1px 0 var(--specular-top),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    var(--shadow-ambient);
+}
+
+/* ── Layer 2: Content Glass Card ── */
+.glass-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.082) 0%, rgba(255, 255, 255, 0.034) 55%, rgba(255, 255, 255, 0.052) 100%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--rim-default);
+  border-radius: var(--r-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 6px 22px rgba(0, 0, 0, 0.24);
+  transition:
+    background var(--dur-glass) var(--ease-glass),
+    border-color var(--dur-glass) var(--ease-glass),
+    transform var(--dur-glass) var(--ease-glass),
+    box-shadow var(--dur-glass) var(--ease-glass);
+}
+
+.glass-card-interactive:hover {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.125) 0%, rgba(255, 255, 255, 0.058) 55%, rgba(255, 255, 255, 0.082) 100%);
+  border-color: var(--rim-bright);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.10),
+    0 10px 28px rgba(0, 0, 0, 0.30);
+}
+
+.glass-card-interactive:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* ── Layer 3: Elevated Floating Glass (Modals / Priority Gates / Popovers) ── */
+.glass-elevated {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(28, 29, 34, 0.72) 100%);
+  backdrop-filter: blur(40px) saturate(165%);
+  -webkit-backdrop-filter: blur(40px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--r-shell);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    var(--shadow-float);
+}
+
+/* ── Recessed Glass Well (Inputs / Terminal / Video Stage) ── */
+.glass-well {
+  background: rgba(0, 0, 0, 0.30);
+  border: 1px solid var(--rim-subtle);
+  border-radius: var(--r-ctrl);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+}
+
+/* ── Glass Buttons & Controls ── */
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--r-ctrl);
+  border: 1px solid var(--rim-default);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
+  color: var(--ink-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--dur-glass) var(--ease-glass),
+    border-color var(--dur-glass) var(--ease-glass),
+    transform var(--dur-glass) var(--ease-glass),
+    opacity var(--dur-glass) var(--ease-glass);
+}
+.glass-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%);
+  border-color: var(--rim-bright);
+  transform: translateY(-0.5px);
+}
+.glass-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.glass-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.glass-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--r-ctrl);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 228, 234, 0.88) 100%);
+  color: #09090b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 16px rgba(255, 255, 255, 0.12);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter var(--dur-glass) var(--ease-glass),
+    transform var(--dur-glass) var(--ease-glass),
+    opacity var(--dur-glass) var(--ease-glass);
+}
+.glass-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-0.5px);
+}
+.glass-btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.glass-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rim-subtle);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 10px;
+  white-space: nowrap;
+  transition:
+    background var(--dur-glass) var(--ease-glass),
+    border-color var(--dur-glass) var(--ease-glass),
+    transform var(--dur-glass) var(--ease-glass);
+}
+
+.glass-pill-solid {
+  background: rgba(255, 255, 255, 0.92);
+  color: #09090b;
+  border-color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
+
+.glass-pill-scrim {
+  background: rgba(8, 8, 12, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.glass-input {
+  width: 100%;
+  border-radius: var(--r-ctrl);
+  border: 1px solid var(--rim-default);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--ink-primary);
+  padding: 9px 12px;
+  font-size: 13px;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
+  transition: border-color var(--dur-glass) var(--ease-glass), background var(--dur-glass) var(--ease-glass);
+}
+.glass-input::placeholder {
+  color: var(--ink-tertiary);
+}
+.glass-input:focus {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Segmented Control (macOS 26 style) */
+.glass-segment {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--r-ctrl);
+  background: rgba(0, 0, 0, 0.30);
+  border: 1px solid var(--rim-subtle);
+}
+.glass-segment-item {
+  border-radius: calc(var(--r-ctrl) - 3px);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all var(--dur-glass) var(--ease-glass);
+}
+.glass-segment-item:hover {
+  color: var(--ink-primary);
+}
+.glass-segment-item:active {
+  transform: scale(0.97);
+}
+.glass-segment-item-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.11) 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Subtle pulse for active / attention indicators — monochrome luminance */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.86); }
+}
+.dot-pulse {
+  animation: pulse-soft 1.8s ease-in-out infinite;
+}
+
+/* Custom slim monochrome scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Glass Toggle Switch */
+.glass-toggle {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--dur-glass) var(--ease-glass);
+}
+.glass-toggle[data-on="true"] {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(255, 255, 255, 1);
+}
+.glass-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform var(--dur-glass) var(--ease-glass), background var(--dur-glass) var(--ease-glass);
+}
+.glass-toggle[data-on="true"] .glass-toggle-thumb {
+  transform: translateX(16px);
+  background: #0a0a0c;
+}

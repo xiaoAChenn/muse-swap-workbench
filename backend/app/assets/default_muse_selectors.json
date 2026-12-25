@@ -1,0 +1,55 @@
+{
+  "base_url": "https://muse.ai",
+  "new_thread_url": "https://muse.ai",
+  "new_thread_trigger_selectors": [
+    "button[data-testid='hatch-chat-compose']",
+    "button[aria-label='新旁聊']",
+    "button[title='新旁聊']"
+  ],
+  "logged_out_indicators": [
+    "Sign in",
+    "Log in",
+    "Continue with Google",
+    "登录或创建账户",
+    "请输入手机号",
+    "手机号或邮箱"
+  ],
+  "captcha_or_block_indicators": [
+    "Verify you are human",
+    "Are you a robot",
+    "captcha",
+    "人机验证",
+    "安全验证",
+    "额度不足",
+    "余额不足",
+    "insufficient credit",
+    "insufficient balance",
+    "out of credits"
+  ],
+  "file_input_selectors": [
+    "[data-hatch-composer-chrome='true'] input[type='file']",
+    "input[type='file']"
+  ],
+  "attach_trigger_selectors": [
+    "[data-hatch-composer-chrome='true'] button[aria-label='附加文件']",
+    "button[aria-label='附加文件']",
+    "button[aria-label*='Attach' i]"
+  ],
+  "prompt_input_selectors": [
+    "[data-hatch-composer-chrome='true'] textarea",
+    "textarea[aria-label='消息']",
+    "textarea[placeholder]",
+    "textarea",
+    "[contenteditable='true']"
+  ],
+  "send_button_selectors": [
+    "[data-hatch-composer-chrome='true'] button[aria-label='发送']",
+    "[data-hatch-composer-chrome='true'] button[aria-label='Send' i]",
+    "[data-hatch-composer-chrome='true'] button[aria-label='发送消息']",
+    "[data-hatch-composer-chrome='true'] button[type='submit']",
+    "button[aria-label='发送消息']",
+    "button[aria-label='Send message' i]",
+    "button[aria-label='发送']",
+    "button[aria-label='Send' i]"
+  ]
+}
